@@ -8,7 +8,7 @@ type MediaItem struct {
 	path string
 	file_path string
 	file_name string
-	cover string // TODO check if this should be a method
+	cover string 
 	artist string
 	album string
 	releaseDate time.Time 

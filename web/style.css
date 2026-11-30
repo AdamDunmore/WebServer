@@ -131,6 +131,41 @@ input:hover, button:hover, select:hover {
     border-radius: 10px;
 }
 
+#downloads_container {
+    background-color: #3B4252;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    height: 100%;
+    overflow: hidden;
+}
+
+#downloads_header {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: 5px;
+}
+
+#downloads_list {
+    width: 100%;
+    margin-left: 10px;
+    margin-right: 10px;
+    height: 90%;
+    background-color: #2E3440;
+    border-radius: 5px;
+    overflow-y: scroll;
+}
+
+.downloads_button {
+    width: calc(100% - 20px);
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: 12px;
+}
+
 @media screen and (width <= 480px) {
     #login_box {
         height: 100%;

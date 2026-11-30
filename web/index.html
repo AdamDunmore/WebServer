@@ -20,6 +20,14 @@
                     </select>
                     <input id="media_name" placeholder="Enter a Qobuz Media Name"/>
                     <button id="media_confirm" onclick="search()">Search</button>
+                    <div id="downloads_container">
+                        <div id="downloads_header">
+                            <h4>Downloads</h4>
+                            <button onclick="get_downloads()">⟳</button>
+                        </div>
+                        <div id="downloads_list"></div>
+                    </div>
+
                 </div>
                 <div class="" id="search_results" />
             </div>
@@ -76,17 +84,42 @@
                     media_confirm.innerText = "Complete";
                     input.value = "";
                     search_results.innerHTML = "";
+                    get_downloads();
                 }
             }
 
             async function get_downloads(){
+                const downloads_list = document.getElementById("downloads_list");
+                downloads_list.innerHTML = "";
                 const res = await fetch(`/api/get_downloads`, {
                     method: "POST",
                 });
 
-                const c = await res.text();
-                console.log(c);
+                let downloads = await res.text();
+                if (downloads == "") return
+                downloads = downloads.split('\n');
+                const downloads_full = downloads.slice();
+                for (let i = 0; i < downloads.length; i++){
+                    downloads[i] = downloads[i].replace(/\([0-9]{4}\).*/, "").trim()
+                    downloads_list.innerHTML += `<button class="downloads_button" onclick="import_download('${downloads_full[i]}')">${downloads[i]}</button>`;
+                }
+            } get_downloads();
+
+            async function import_download(download){
+                const media_confirm = document.getElementById("media_confirm");
+                const res = await fetch(`/api/import_download`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "text/plain"
+                    },
+                    body: download 
+                });
+                if (await res.ok) {
+                    media_confirm.innerText = "Import Complete";
+                    get_downloads();
+                }
             }
+
         </script>
 	</body>
 </html>

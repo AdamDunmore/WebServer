@@ -68,6 +68,7 @@ func RegisterRoutes(web embed.FS, globals[] *string){
 	RegisterSearch(mux, sessions);
 	RegisterDownloadId(mux, sessions, music_dir);
 	RegisterGetDownloads(mux, sessions, music_dir);
+	RegisterImportDownload(mux, sessions, music_dir);
 
 	// Print status to log
 	log.Println("Listening on " + ip + ":" + port)
