@@ -45,8 +45,9 @@
             })
 
             async function search() {
-                search_results = document.getElementById("search_results");
-                input = document.getElementById("media_name");
+                let media_container = document.getElementById("media_container");
+                let search_results = document.getElementById("search_results");
+                let input = document.getElementById("media_name");
                 const media_type = document.getElementById("media_type").value;
                 const media_confirm = document.getElementById("media_confirm");
                 media_confirm.innerText = "Searching";
@@ -65,6 +66,8 @@
 
                 media_confirm.innerText = "Done";
                 search_results.innerHTML = json.map(result => `<button class="media_result" onclick="download_id('${result.id}', '${media_type}')">${result.desc}</button>`).join("\n")
+                search_results.className = "half";
+                media_container.className = "half";
             }
 
             async function download_id(id, media_type) {
@@ -84,6 +87,8 @@
                     media_confirm.innerText = "Complete";
                     input.value = "";
                     search_results.innerHTML = "";
+                    search_results.className = "";
+                    media_container.className = "";
                     get_downloads();
                 }
             }

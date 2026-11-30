@@ -88,13 +88,23 @@ input:hover, button:hover, select:hover {
 #media_container, #search_results {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 10px;
 
-    width: 50%;
-    padding: 20px;
+    width: 100%;
 
     background-color: #3B4252;
     border-radius: 10px;
+
+    transition: width 0.3s;
+}
+
+#media_container.half, #search_results.half {
+    width: 50%;
+}
+
+#search_results.half {
+    display: flex;
 }
 
 #media_input_box {
@@ -106,7 +116,7 @@ input:hover, button:hover, select:hover {
 
 #media_type, #media_name, #media_confirm {
     height: 40px;
-    margin: 5px;
+    margin-top: 5px;
 }
 
 #search_results {
@@ -114,6 +124,8 @@ input:hover, button:hover, select:hover {
     align-items: center;
     overflow-y: scroll;
     height: 300px;
+    display: none;
+    width: 0px;
 }
 
 #search_results.hidden { opacity: 0; }
@@ -123,6 +135,7 @@ input:hover, button:hover, select:hover {
     width: 100%;
     min-height: 50px;
     flex-shrink: 0;
+    margin-top: 2px;
 }
 
 #search_results {
@@ -138,7 +151,9 @@ input:hover, button:hover, select:hover {
     justify-content: start;
     align-items: center;
     height: 100%;
+    width: 100%;
     overflow: hidden;
+    margin-bottom: 10px;
 }
 
 #downloads_header {
@@ -150,23 +165,27 @@ input:hover, button:hover, select:hover {
 }
 
 #downloads_list {
-    width: 100%;
-    margin-left: 10px;
-    margin-right: 10px;
+    width: 90%;
     height: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     background-color: #2E3440;
     border-radius: 5px;
     overflow-y: scroll;
 }
 
 .downloads_button {
-    width: calc(100% - 20px);
-    margin-left: 10px;
-    margin-right: 10px;
     font-size: 12px;
+    margin-bottom: 2px;
 }
 
 @media screen and (width <= 480px) {
+    .menu_box {
+        overflow-y: scroll;
+        overflow-x: hidden;
+    }
+
     #login_box {
         height: 100%;
         width: 100%;
@@ -194,12 +213,16 @@ input:hover, button:hover, select:hover {
 
     #media_container, #search_results {
         width: 100%;
-        height: auto;
+        height: 100%;
         justify-content: start;
     }
 
+    #media_container.half, #search_results.half {
+        width: 100%;
+    }
+
     #media_type, #media_name, #media_confirm, .media_result {
-        font-size: 2rem;
+        font-size: 1.5rem;
         min-height: 40px;
         width: 90%;
     }
@@ -207,5 +230,9 @@ input:hover, button:hover, select:hover {
     #media_confirm, .media_result {
         min-height: 100px;
         font-size: 2.5rem;
+    }
+
+    #downloads_container {
+        min-height: 100px;
     }
 }
