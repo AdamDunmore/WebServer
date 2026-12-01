@@ -17,11 +17,8 @@ func RegisterLogin(mux *http.ServeMux, sessions map[string]*bool, password strin
 			return
 		}
 
-		log.Println(data.Password);
-		log.Println(password) // TODO remove ASAP
 		if data.Password != password {
-			// http.Error(w, "Invalid password", http.StatusUnauthorized)
-			http.Error(w, data.Password + ":" + password, http.StatusUnauthorized)
+			http.Error(w, "Invalid password", http.StatusUnauthorized)
 			return
 		}
 
