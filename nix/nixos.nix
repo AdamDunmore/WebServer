@@ -16,6 +16,8 @@ in
             path = [ pkgs.streamrip ];
 
             serviceConfig = {
+                User = cfg.user;
+                Group = "users";
                 ExecStart = pkgs.writeShellScript "start-webserver" ''
                     export WEBSERVER_PASSWORD="$(cat ${cfg.passwordFile})" 
                     ${package}/bin/webserver
