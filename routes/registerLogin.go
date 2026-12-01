@@ -3,7 +3,6 @@ package routes;
 import (
 	"encoding/json"
 	"net/http"
-	"log"
 )
 
 import "webserver/routes/classes"
