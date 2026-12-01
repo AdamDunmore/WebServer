@@ -3,6 +3,7 @@ package routes;
 import (
 	"encoding/json"
 	"net/http"
+	"log"
 )
 
 import "webserver/routes/classes"
@@ -16,8 +17,8 @@ func RegisterLogin(mux *http.ServeMux, sessions map[string]*bool, password strin
 			return
 		}
 
-		println(data.Password);
-		println(password) // TODO remove ASAP
+		log.Println(data.Password);
+		log.Println(password) // TODO remove ASAP
 		if data.Password != password {
 			http.Error(w, "Invalid password", http.StatusUnauthorized)
 			return
